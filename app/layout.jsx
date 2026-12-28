@@ -1,15 +1,8 @@
-import { Inter_Tight, Instrument_Serif } from "next/font/google";
+import { Inter_Tight } from "next/font/google";
 import { BRAND } from "@/lib/brand";
 import { siteUrl } from "@/lib/site";
 
 const sans = Inter_Tight({ subsets: ["latin"], variable: "--ff-sans", display: "swap" });
-const serif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--ff-serif",
-  display: "swap",
-});
 
 const site = siteUrl();
 
@@ -36,7 +29,7 @@ const bootScript = `(function(){var d=document.documentElement;d.classList.add("
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable}`} suppressHydrationWarning>
+    <html lang="en" className={sans.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>

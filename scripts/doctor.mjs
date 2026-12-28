@@ -53,7 +53,7 @@ if (!site) warn("NEXT_PUBLIC_SITE_URL not set — Paystack will return customers
 else {
   ok(`Paystack sends customers back to ${site}/payment/verify`);
   if (/localhost|127\.0\.0\.1/.test(site))
-    warn("That's localhost: testing on your phone? Use your computer's IP (e.g. http://192.168.100.11:3000) instead, or the phone can't load the confirmation page.");
+    warn("That's localhost — fine on this computer, but never copy it into Vercel (use your live https:// address there, or leave it out). Testing on your phone? Use your computer's IP, e.g. http://192.168.100.11:3000.");
 }
 
 /* ------------------------------------------------------------------ paystack */

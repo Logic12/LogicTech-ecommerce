@@ -6,7 +6,7 @@ import { buildMetadata, createReference } from "../../../../lib/orders";
 import { paystack } from "../../../../lib/paystack";
 import { priceCart } from "../../../../lib/pricing";
 import { validateCustomer } from "../../../../lib/validate";
-import { siteUrl } from "../../../../lib/site";
+import { returnUrl } from "../../../../lib/site";
 
 export async function POST(request) {
   if (!rateLimit("init:" + clientIp(request), { limit: 12, windowMs: 60_000 }))
@@ -38,7 +38,7 @@ export async function POST(request) {
       return NextResponse.json({ error: "This order total is too low to pay online." }, { status: 400 });
 
     const reference = createReference();
-    const site = process.env.NEXT_PUBLIC_SITE_URL ? siteUrl() : new URL(request.url).origin;
+    const site = returnUrl(request);
     // Nothing is stored until Paystack confirms payment: the priced order travels
     // with the transaction as metadata and is recorded on confirmation.
     const payment = await paystack("transaction/initialize", {

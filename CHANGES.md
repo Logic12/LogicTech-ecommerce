@@ -1,3 +1,20 @@
+# v2.6.0 — Design refresh
+
+- **No more italics.** The serif-italic accent words in headings, the logo, the footer, the ticker and the order
+  email are now upright and set in the accent colour. The serif font is no longer loaded, so pages are a little
+  lighter to download.
+- **Calmer hero.** The main headline is slightly smaller so it reads more easily on laptops and phones.
+- **Quieter ticker** text, so it supports the headlines rather than competing with them.
+- **Product cards line up.** Price rows are the same height whether or not a struck-through price is shown, so the
+  add-to-bag buttons sit on one line across the grid.
+
+# v2.5.1 — Payment return address fix
+
+- **Paystack no longer sends customers back to localhost.** If `NEXT_PUBLIC_SITE_URL` on Vercel holds a local
+  address (usually copied from `.env.local`), it's now ignored with a warning in the Vercel logs, and the return
+  address falls back to the domain the customer is actually shopping on. Same guard for email links, the sitemap
+  and social previews. A URL entered without `https://` is also accepted.
+
 # v2.5.0 — Final pre-launch review
 
 Fixes from a full audit before deployment:

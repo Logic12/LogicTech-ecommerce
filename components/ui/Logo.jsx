@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { BRAND } from "@/lib/brand";
 
-/** LOGICTECH + serif-italic “ReSale”, with the L✦ mark in the header variant. */
+/** LOGICTECH + “ReSale”, with the L✦ mark in the header variant. */
 export function Logo({ variant = "header", className = "" }) {
   return (
     <Link href="/" className={`logo logo--${variant} ${className}`} aria-label={`${BRAND.name} — home`}>

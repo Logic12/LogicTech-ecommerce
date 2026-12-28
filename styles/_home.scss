@@ -326,3 +326,9 @@
     }
   }
 }
+
+/* Ticker words are secondary to the headlines: upright and quiet. */
+.ticker em {
+  font-weight: 500;
+  color: var(--ink-2);
+}

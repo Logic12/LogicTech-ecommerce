@@ -21,12 +21,13 @@
   }
 }
 
+/* Emphasis is colour and weight, never italic. */
 em,
 .display em {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--accent-strong);
+  letter-spacing: -0.03em;
 }
 
 .accent {
